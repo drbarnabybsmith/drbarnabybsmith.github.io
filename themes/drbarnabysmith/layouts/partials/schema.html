@@ -1,4 +1,4 @@
-{{- /* Structured data: Physician (with both clinic locations) + WebSite. https://schema.org/Physician */ -}}
+{{- /* Structured data: Physician (with all clinic locations) + WebSite. https://schema.org/Physician */ -}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -12,10 +12,10 @@
       "description": "{{ .Site.Params.description }}",
       "telephone": "+6421988961",
       "medicalSpecialty": ["Gastroenterologic", "Surgical"],
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Bay of Plenty, New Zealand"
-      },
+      "areaServed": [
+        { "@type": "AdministrativeArea", "name": "Bay of Plenty, New Zealand" },
+        { "@type": "AdministrativeArea", "name": "Waikato, New Zealand" }
+      ],
       "availableService": [
         { "@type": "MedicalProcedure", "name": "Bariatric (Weight Loss) Surgery" },
         { "@type": "MedicalProcedure", "name": "Anti-Reflux Surgery" },
@@ -48,6 +48,19 @@
             "addressLocality": "Whakatane",
             "addressRegion": "Bay of Plenty",
             "postalCode": "3120",
+            "addressCountry": "NZ"
+          }
+        },
+        {
+          "@type": "MedicalClinic",
+          "name": "Pohlen Hospital",
+          "telephone": "+6478819100",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "56 Rawhiti Avenue",
+            "addressLocality": "Matamata",
+            "addressRegion": "Waikato",
+            "postalCode": "3400",
             "addressCountry": "NZ"
           }
         }
